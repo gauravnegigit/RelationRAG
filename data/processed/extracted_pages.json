@@ -1,0 +1,282 @@
+[
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 1,
+        "text": "UNIT 2\nELECTRICAL PROPERTIES AND CONDUCTING MATERIALS\nMechanism of electrical conduction, electron theories of solids, free electron theory, Factors \naffecting electrical conductivity, Wiedemana- Franz  law,  Lorentz  number,  thermoelectric  \nproperties, characteristics,  properties  and  examples  of high voltage conducting materials, \nhigh and low resistance materials. Contact fuse and filament materials. Conductors, cable & \nwire materials. Solder, sheathing, and sealing materials. Electrical properties of these materials. \nRelated calculations."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 2,
+        "text": "Mechanism of conduction in solids.\n• Drude-Lorentz – Random motion, collisions like gas molecules, neglect electron-\nelectron interaction, ignores effect of ion cores \n• Free electron theory- Electrons move freely in a constant potential, Pauli \nexclusion principle, (potential field remains uniform throughout the solid due to the \nioncores).\nElectron Theories of Solids"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 3,
+        "text": "Electrons in the outer most orbit  are free to move throughout the solid. These free \nelectrons are known as Fermi gas or electron cloud, and their potential field remains \nuniform throughout the solid due to the ion cores. \n  Assumption\nTotal energy\nDe-Broglie’s Wavelength\nWave number\nFree electron theories"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 4,
+        "text": "Kinetic Energy in Terms of Wave Number\nRelation between the kinetic energy and wave \nnumber k of a free electron (free electron theory \nwhere potential energy is assumed constant).\nElectron having largest wavelength possess lowest kinetic energy (as              )."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 5,
+        "text": "Energy Equation for 3-Dimensional Solid\nKE in terms of length of solid\nsolid of length l in which the electrons move in \nunidirection x\nn is the principal quantum number and l is length of solid\npermissible de Broglie wavelengths of free electrons\nelectron waves are the travelling waves by nature, and have constant velocity throughout the solid"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 6,
+        "text": "ANS:"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 7,
+        "text": "Mechanism of Conduction by Free Electrons\nRedistribution of energy field\nthe negatively charged electrons accelerate towards \nthe positive end of the applied field. \nIn this action, some electrons acquire additional \nvelocity while the electrons moving in opposite \ndirection lose some velocity. \nDue to this, E vs k curve of gets modified. Such \noccurrence is the characteristic of conductors, and is \npossible only when empty energy levels are available \nabove the Fermi energy level EF.\nI=0, average velocity =0, no net flow of electron, \nNet momentum = 0 (k=0)\nAfter applying an electric field"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 8,
+        "text": "Drift Velocity and Collision Time\nThe accelerated movement of electrons results in a gain of extra velocity\nwhich is above their normal velocity vn. This gained velocity is called the\ndrift velocity vd.\nAn electron of mass m and charge e undergoes an acceleration a due to the \napplied field gradient\nThe accelerated electrons collide with obstacles at successive \ninterval of time t called collision time.\nReal case  \n \n \nIdealized case\nAccelerated movement of electrons under an applied field"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 9,
+        "text": "Current density is the flux caused due to the flow of n number of free electrons\nConductivity- flux per unit potential gradient\nElectrical resistivity of a conductor\nElectrical Resistance"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 11,
+        "text": "Mean Free Path\nThe average distance travelled by an electron between two successive collisions is called \nmean free path\nLonger mean free path → less scattering → higher conductivity."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 12,
+        "text": "Effect of Temperature on Mean Free Path\nEffect of temperature on the conductivity of pure copper and its alloy with nickel.\nHigh temperature decreases the mean free path and conductivity"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 13,
+        "text": "Characteristics of a Good Conductor\n•\nhigh electrical and thermal conductivity\n•\nhigh melting point\n•\ngood oxidation resistance\n•\nlow cost\n•\ngood wear and abrasion resistance\n•\nbetter mechanical properties.\nFactors Affecting Conductivity (and Resistivity) of Metals\n1. Temperature, \n2. Impurities, and \n3. Plastic deformation"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 14,
+        "text": "Temperature Effect on Conductivity\nThe variation of resistance with temperature in a material can be expressed as\nThe variation of resistivity with temperature"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 15,
+        "text": "•\nNordheim Equation for Impurity and Alloying Effects on Resistivity\n•\nAccording to Matthilssen additive rule, the total resistivity of a material is \nthe sum of thermal based, impurity based, and plastic deformation based \nresistivities\n•\nEffect of Plastic Deformation and Cold Working\nImpurities and dislocations-scattering of electrons-decreases mean free path-resistivity increases"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 18,
+        "text": "Thermal Conductivity\nThe conduction of heat in solids is due to the\n•\nThermally excited lattice vibrations, \n•\nThermal motion of the free electrons\nTotal thermal conductivity of a solid\nHeat flux is proportional to A, thermal gradient"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 19,
+        "text": "Thermal Properties of Some Materials"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 20,
+        "text": "Heating Effect of Current\n (I flow through a conductor of resistance for time)\nJoule’s Law of Electrical Heating\nHeat equivalent of this work\nApplications (Electrical energy converted to heat energy)\n• Electric furnace heating \n• heater, boiler, immersion heater etc. \n• Heating of filament of incandescent lamp, arc lamp etc. \n• In fuses, which is used as protection device against flow of excessive current. \n• In hot wire ammeter for measuring alternating current\nwhere J is mechanical equivalent of heat whose value is 4186 joule/kcal \nR=V/I\nWhen current flows, metal becomes hot, due to collision of free electrons-electrons lose K.E \nand manifest as vibrational energy of lattice-generating of heat"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 21,
+        "text": "Thermoelectric Effect\nFlow of electricity is caused due to thermal effect\nApplications \n•\nThermocouple\n•\nThermopiles\n•\nRadiomicrometer\n•\nThermo-milliammeter.\n1. Seebeck effect \n2. Peltier effect \n3. Thomson effect"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 22,
+        "text": "a) Seebeck Effect\ncopper\nFe\nSeeback series\nApplications: \n•\nthermocouple. \n•\nTemperature (radiation) \nmeasurement by thermopiles \n•\nDetection of radiations by means of \nradiomicrometer. (combination of a \nthermocouple and a sensitive \ngalvanometer.) \n•\nMeasuring a.c. and d.c. by thermo-\nmilliammeter.\nGreater the separation in the Seebeck series \n⇒larger the thermo-emf\nIf the hot junction temperature is increased \nbeyond Ti ​, the polarity of the emf reverses, \nand the current flows in the opposite direction.\nthermoelectric emf is produced (different \nelectrical properties), causing current to flow \nin the circuit.\ninversion \ntemperature\nSeebeck coefficient"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 23,
+        "text": "Peltier Effect\nPeltier Coefficient\nAccording to kinetic theory, the electronic \npressure is expressed as\nkinetic energy\nCurrent flows\nOne junction-heat absorbed from surroundings (cooled)\nAnother junction- heat liberate (Hot)\nEp-electronic pressure\nn-number of molecules/unit volume\nm-mass of molecule\nv-average velocity\nV-Volume of unit charge=1/ne\n(thermal energy)"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 24,
+        "text": "volume V corresponding to unit charge \nPeltier coefficient is directly proportional to the absolute temperature.\nNote:"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 25,
+        "text": "c) Thomson Effect\nThis phenomenon refers to the absorption or evolution of heat due to flow of current \n(electrons) in a single unequally heated conductor. –potential difference created\nAg, Cu, Zn, Cd, Sb\nFe, Ni, Co, Pt, Bi \n+ve- Heat is evolved when a current flow from hot to cold side\n-Ve-Heat absorbed when current flow from cold to hot\nZero –heat is neither evolved nor absorbed."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 26,
+        "text": "Thermal Conduction\nWiedemanan-Franz law and Lorentz relation\nC=\n∆𝑄\n𝑚∆𝑇\nSpecific Heat \namount of heat required to raise the temperature of unit mass of a \nsubstance by 1 K"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 27,
+        "text": "Theory of Thermal Conductivity\nHeat amount per unit cross-sectional area\nLength of volume element\nNet amount of heat into and out from the volume element"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 28,
+        "text": "The temperature difference  can be expressed in terms of the temperature gradient and \nthe mean free path\nWe know that"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 29,
+        "text": "Compare the above equation with \nThermal conductivity of Solid"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 30,
+        "text": "Thermal conductivity of the metal: \nHeat capacity per atom"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 31,
+        "text": "The thermal conductivity of the metal\nReplace the Fermi energy by"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 32,
+        "text": "Electric conductivity\nRatio of Thermal and Electrical Conductivities in Pure Metals. \nWiedemann–Franz Law\nThe ratio of the thermal and electrical conductivities of a pure metal is proportional \nto the absolute temperature"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 34,
+        "text": "Mechanically Processed Forms of Electrical Materials\nCladded Metals\nButton cell battery - anode lid and cathode cup. (smaller \ncells for hearing aids and other electronic devices).\nCopper / Invar / Copper composites - \nused in printed circuit boards\nCu-carbon steel"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 35,
+        "text": "Bimetals\nbrass & steel"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 36,
+        "text": "Sintered Materials\nHot Rolled and Cold Rolled Metals\nHot-rolling-\nWhen rolling above recrystallization \ntemperature (0.3 to 0.5 Tm)\nCold rolling-increase in strength due to strain hardening (strengthening by plastic deformation)\n•\nElectric contacts\n•\nHard magnets"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 37,
+        "text": "Hard Drawn and  Soft Drawn Metals\nAnnealed Metals\n•\nSoften metal\n•\nDuctility\n•\nRefine grain structure\n•\nRelieve residual stress\nHot worked metals-remain soft-soft \ndrawn metals (ex: overhead \ntransmission line)\nCold worked- metals drawn below \nrecrystallization temperature-hard \nnature-hard drawn metals\nEx: cables shealthing-chemical barrier"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 38,
+        "text": "Low Resistivity Materials\nCharacteristics of Low Resistivity Materials\n•\nLow coefficient of temperature resistance (minimize variation in voltage drop & power loss)\n•\nHigh resistance to corrosion\n•\nGood solderability\n•\nHigh mechanical strength\n•\nGood ductility\nAu, Ag, Cu, Al, brass, Bronze"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 39,
+        "text": "Copper and its Types\n•\nIt is a crystalline, non-ferrous, nonmagnetic (diamagnetic), reddish coloured metal.\n•\nIt is a ductile metal having a ductility of more than 15%.\n•\nIts ultimate tensile strength is high enough (300–350 MPa) \n•\nIts melting point is sufficiently high (1083°C) \n•\nWhen exposed to atmospheric environment, it forms a protective layer of copper \noxide (CuO). Thus, the copper is highly resistant to corrosion\n•\nIt can be easily brazed\nTypes of copper\n•\nAnnealed copper is more ductile than the hard drawn copper. It can withstand \nsevere bending and forging stresses without failure. \n•\nHard drawn copper possesses high mechanical strength. \n•\nTinned copper-Cu coated with tin (resist humidity, wet environment)"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 41,
+        "text": "Aluminium and their Applications\n•\nIts conductivity is lower to that of copper, but it is cheaper than copper. \n•\nIt is a crystalline, nonferrous, weak magnetic (paramagnetic) metal of white colour.\n•\nIt is a ductile metal and it can be easily drawn into thin bars and wires. \n•\nIts ultimate tensile strength is lower than copper.\n•\nIts melting point is 660°C due to which it is suitable for moderate temperature uses only. \n•\nUnder atmospheric exposure, it forms a protective layer over its surface. This layer is of \naluminium oxide (Al2 O3 ) that makes aluminium as corrosion resistant. \n•\nHowever, the protective layer acts as insulation layer due to higher resistivity, and hence \nlowers the conductivity of aluminium. \n•\nIt can be easily soldered. Due to insulating nature of aluminium oxide layer, the soldered \njoint may not be as strong as desired."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 42,
+        "text": "Types of Aluminium\n•\nRolled aluminium\n•\nHard drawn aluminium\nApplications\n•\nOverhead transmission line \n•\nDomestic wiring \n•\nBus-bars \n•\nRotor bars of squirrel-cage induction motor\n•\nElectrolytic capacitors for filter and by-passing purposes from a superimposed d.c. \nvoltage.\nBus-bars\nElectrolytic capacitors \nSteel lamination with Al or Cu \nembedded in its surface.\nsquirrel-cage induction motor\nLaminating the steel (thin insulated layers) \nbreaks up eddy current paths, reducing power \nloss and heating.\nAluminum or Copper Bars Are Embedded-Conduct Current for Torque Generation:"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 44,
+        "text": "Copper Alloys (Brass and Bronze) \nBrass. (substitutional impurity)\n•\nIt is an alloy of copper and 40% Zn. \n•\nIts conductivity is lower than that of \ncopper. \n•\nIt has a high tensile strength and is fairly \nresistant to corrosion. \nApplications\n•\nplug-points \n•\nsocket-outlets \n•\nlamp holders \n•\nfuse holders \n•\nswitches \n•\nknife switches \n•\nsliding contacts for rheostats and starters.\nBronze. \n•\nIt has a composition of 10% Sn in 90% Cu. \n•\nIts conductivity is lower than pure Cu. \n•\nBronze components are generally made \nby forging process. \n•\nIt is corrosion resistant and possesses \nhigh strength\nApplications\n•\nBeryllium bronze for current carrying \nsprings, sliding contacts, knife-switch \nblades. (Be-2 %,Sn 8% )\n•\nPhosphor bronze for making springs, \nbushings etc. (11 % Sn, 0.35 % P)\n•\nCadmium bronze for making commutator \nsegments. ( 1% Cd)\nknife switches"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 45,
+        "text": "High Resistivity Materials\nCharacteristics of High Resistivity Materials-requires high voltage for electrons movement\n•\nLower coefficient of temperature resistance-Example: Invar( 64 % Fe and 36 % Ni)\n•\nAbility to withstand higher temperature without oxidation\n•\nHigh melting point\n•\nHigh mechanical strength\n•\nAdequate ductility\nNickel\n•\nIt is a crystalline (FCC), non-ferrous, ferromagnetic metal of silvery-white color. \n•\nIts hardness matches with the hardness of soft steel but ductility is less.\n•\nNickel is extensively used for nickel-plating of metals to provide protective coating \nagainst corrosion. \n•\nCarbonized nickel is used to make anodes of power tubes for rapid conduction of heat.\nTantalum\n•\nIt is a crystalline, non-ferrous metal of specific gravity 16.6 and melting point 2996°C. \n•\nIts hardness is about 500 BHN. It is used to make electrolytic capacitors."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 46,
+        "text": "High Resistivity Alloys\nApplications\n•\nHeating elements\n•\nFilaments\n•\nLoading rheostats\n•\nStarters\n•\nResistance boxes\n•\nShunt\nRheostats"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 47,
+        "text": "Contact Materials\nApplications\n•\nPush button contacts in telephones \n•\nCommutator segments in small d.c. motors \n•\nCircuit breaker contacts \n•\nContacts at brushes and collector rings\nArc erosion behavior of Ag/Ni \nelectrical contact materials\nVacuum Circuit Breaker\nMech rubbing, arcing and sparking due to ionization of \nsurrounding medium, formation of oxide layers due to current \nflow and they have to work to break the oxide layer"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 48,
+        "text": "Requirements of a Good Contact Material\n•\nhigh electrical conductivity.\n•\nhigh resistance to corrosion and oxidation.\n•\nhigh wear resistance.\n•\nhigh melting point.\n•\nsufficiently hard so as not to allow pitting of the surfaces.\n•\nable to sustain mechanical pressure (applied at the contact surfaces) to avoid \nwearing away of the surfaces.\n•\nprovide smooth contact by offering low contact resistance.\n•\nIt should be able to resist chemical attack \n•\nIt should be easily attachable (by cementing, welding, or other techniques) on the \nsurface of support.\n•\nIt should be able to withstand arcing and sparking.\n•\nIt should have a stable resistance."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 49,
+        "text": "Common Contact Metals\n1. Fine silver of 96.9% purity-low contact pressure applications (FCC)"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 50,
+        "text": "Platinum (FCC)\nPalladium (FCC)"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 51,
+        "text": "Tungsten\nMolybdenum\n(BCC crystal structure)"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 52,
+        "text": "Fusible (or Fuse) Materials\nTin-lead alloy –General application\nTinned copper-high temperature\nSilver-delicate instrument & high voltage \nSafety device that provide overcurrent protection\nPrevent excess current flow, the wire melt and breaks the circuit"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 53,
+        "text": "A good fuse material should possess\n•\nLow resistivity (i.e. high conductivity). \n•\nLow melting point. \n•\nLess generation of metal vapours on melting \n•\nAbility to quench the arc produced on burning of fusing element. \n•\nHigh mechanical strength. \n•\nOxidation resistance at moderate to high temperatures. \n•\nAbility to carry a large proportion of fusing current without damage or deterioration."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 54,
+        "text": "Fusible Metals and Alloys"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 55,
+        "text": "Filament Materials \n•\nTungsten and carbon are the commonly used filament materials. \n•\nTungsten finds greater use due to its high melting point (3410°C) and high strength. \n•\ncarbon also possesses a high melting point of 3550°C but its strength is lower than that \nof tungsten. \nRequirements of a Good Filament Material\nHeating the filament-it glow and produce light"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 56,
+        "text": "Tungsten Filament\n•\nThis is a non-ferrous, very hard metal having a melting point of \n3410°C. \n•\nIt is used to make fi laments of incandescent lamps and of heater in \nelectron tubes .\n•\nIt oxidizes easily in presence of oxygen, so is not fit for applications in \noxygen atmosphere.\n•\nIts resistivity twice of the value of resistivity of aluminium. \n•\nIt can be drawn into very thin wires \n•\nThis is a strong material having tensile strength equal to 1.1 to 4.1 GPa which on \ntransformation into thin wire further increases to about 2 times. \n•\nIt is capable of working satisfactory above 2000°C in vacuum and also in the \natmosphere of inert gases (neon, argon, helium etc.). \nelectron tubes"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 57,
+        "text": "Electrical carbon materials\n•\nRaw graphite (coal moded at 900C)\n•\nCarbon graphite (stable form of graphite)- high resistivity, low wear rates \n•\nCopper graphite –least resistivity\n•\nElectrographite -heat-treating carbon materials at very high temperatures (~2500–\n3000 °C) in an electric furnace\nCharacteristics\n•\nTheir resistivity lies in the range of 5 to 60 ohm-meter. \n•\nThey have negative coefficient of temperature resistance. \n•\nTheir resistances are influenced by the contact pressure. \n•\nIt decreases with increase in pressure. \n•\nThey have low value of coefficient of friction ( 0.2 to 0.3). \n•\nTheir conductivity can be enhanced by mixing additives like copper, brass and \nbronze powders.\nCarbon brush\nUsed to transmit current from static to rotating part"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 58,
+        "text": "Applications of Carbon Materials\nArc lamps"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 59,
+        "text": "Conductors, Cables, and Wires\nStranded Conductors:\n(a) circular type is generally used for 1-phase \napplications, \n(b) compact circular type is used for 3-phase applications \n(pressing them through a set of dies and rollers).\nStranded conductors are specified as 19/2.50\n(1+6+12) =19 strands\nOverall Diameter=5×strand diameter=5×2.50=12.50m\nm"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 60,
+        "text": "Core Cable\nOxygen-free high conductivity (OFHC) copper is very pure with better than 99.99% \ncopper and less than 0.001% oxygen\n3-phase system\noverhead transmission lines\nmelting and casting copper in a controlled, oxygen-free. The low oxygen content eliminates \nthe formation of Cu₂O.\nAluminum Conductor Steel Reinforced\nBetter heat dissipation.\ncarry very high currents."
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 61,
+        "text": "Solder Materials \nSoft Solder It is made of varying proportion of Pb and Sn. \nHard solders are used for brazing"
+    },
+    {
+        "document_name": "Conductors-FULL (2).pdf",
+        "page_number": 62,
+        "text": "Sheathing Materials\nSealing Materials\nradio valves, lamps, and X-ray tubes -produce a perfectly gas tight joints between \nglass and metal.\ncoefficients of thermal and electrical expansion of glass and metal are different\npure lead suffers from several deficiencies\nSi improves oxidation resistance\nMo improves red hardness\nMn improves wear resistance\nstronger chemical adhesion between metal and glass; \ncoated with a layer of copper before encasing"
+    }
+]
