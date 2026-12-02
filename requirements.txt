@@ -1,0 +1,11 @@
+pinecone
+langchain
+langchain-core
+langchain-text-splitters
+langchain-google-genai
+langchain-pinecone
+neo4j
+pypdf
+python-docx
+python-dotenv
+streamlit

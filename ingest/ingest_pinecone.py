@@ -1,4 +1,3 @@
-import os
 import json
 import time
 import hashlib
@@ -13,6 +12,7 @@ from pinecone.exceptions import NotFoundException
 from langchain_core.documents import Document
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
+from config import PINECONE_API_KEY , GOOGLE_API_KEY , INDEX_NAME , EMBEDDING_DIMENSION , EMBEDDING_MODEL
 from langchain_text_splitters import (
     RecursiveCharacterTextSplitter,
     MarkdownHeaderTextSplitter,
@@ -25,9 +25,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
 CORPUS_DIR = PROJECT_ROOT / "data" / "corpus"
 CACHE_DIR = PROJECT_ROOT / "data" / "cache"
-INDEX_NAME = "relationrag-ev-index-gemini"
-EMBEDDING_MODEL = "gemini-embedding-001"
-EMBEDDING_DIMENSION = 1536
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 100
 BATCH_SIZE = 50
@@ -43,33 +40,12 @@ logging.basicConfig(
 )
 
 # --------------------------------------------------
-# ENVIRONMENT VARIABLES
-# --------------------------------------------------
-PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
-GOOGLE_API_KEY = (
-    os.getenv("GOOGLE_API_KEY")
-    or os.getenv("GEMINI_API_KEY")
-)
-if not PINECONE_API_KEY:
-    raise ValueError("PINECONE_API_KEY is missing.")
-if not GOOGLE_API_KEY:
-    raise ValueError("GOOGLE_API_KEY or GEMINI_API_KEY is missing.")
-
-# --------------------------------------------------
 # INITIALIZE PINECONE
 # --------------------------------------------------
 pc = Pinecone(api_key=PINECONE_API_KEY)
 if INDEX_NAME not in pc.list_indexes().names():
     logging.info("Creating Pinecone index...")
-    pc.create_index(
-        name=INDEX_NAME,
-        dimension=EMBEDDING_DIMENSION,
-        metric="cosine",
-        spec=ServerlessSpec(
-            cloud="aws",
-            region="us-east-1",
-        ),
-    )
+    pc.create_index(name=INDEX_NAME,dimension=EMBEDDING_DIMENSION,metric="cosine",spec=ServerlessSpec(    cloud="aws",    region="us-east-1",),)
 index_description = pc.describe_index(INDEX_NAME)
 if index_description.dimension != EMBEDDING_DIMENSION:
     raise ValueError(
@@ -101,21 +77,7 @@ def is_retryable_error(error: Exception) -> bool:
     Identify temporary failures that are worth retrying.
     """
     message = str(error).lower()
-    retryable_terms = [
-        "429",
-        "500",
-        "502",
-        "503",
-        "504",
-        "rate limit",
-        "resource_exhausted",
-        "too many requests",
-        "timeout",
-        "timed out",
-        "connection",
-        "temporarily unavailable",
-        "service unavailable",
-    ]
+    retryable_terms = ["429","500","502","503","504","rate limit","resource_exhausted","too many requests","timeout","timed out","connection","temporarily unavailable","service unavailable",]
     return any(term in message for term in retryable_terms)
 
 def execute_with_retry(operation, description: str):
@@ -131,14 +93,7 @@ def execute_with_retry(operation, description: str):
             if attempt == MAX_RETRIES:
                 raise
             delay = INITIAL_RETRY_DELAY * (2 ** attempt)
-            logging.warning(
-                "%s failed. Attempt %s/%s. Retrying in %s seconds. Error: %s",
-                description,
-                attempt + 1,
-                MAX_RETRIES,
-                delay,
-                error,
-            )
+            logging.warning("%s failed. Attempt %s/%s. Retrying in %s seconds. Error: %s",description,attempt + 1,MAX_RETRIES,delay,error,)
             time.sleep(delay)
 
 # --------------------------------------------------
@@ -146,7 +101,6 @@ def execute_with_retry(operation, description: str):
 # --------------------------------------------------
 
 def calculate_file_hash(file_path: Path) -> str:
-
     sha256 = hashlib.sha256()
     with open(file_path, "rb") as file:
         for block in iter(lambda: file.read(8192), b""):
@@ -158,7 +112,6 @@ def calculate_file_hash(file_path: Path) -> str:
 # --------------------------------------------------
 
 def load_cache() -> dict:
-
     if not CACHE_FILE.exists():
         return {}
     try:
@@ -182,22 +135,12 @@ text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=CHUNK_SIZE,
     chunk_overlap=CHUNK_OVERLAP,
 )
-markdown_splitter = MarkdownHeaderTextSplitter(
-    headers_to_split_on=[
-        ("#", "h1"),
-        ("##", "h2"),
-        ("###", "h3"),
-    ]
-)
+markdown_splitter = MarkdownHeaderTextSplitter(headers_to_split_on=[("#", "h1"),("##", "h2"),("###", "h3")],)
 
 def split_text(text: str, metadata: dict) -> List[Document]:
-
     if not text.strip():
         return []
-    document = Document(
-        page_content=text,
-        metadata=metadata,
-    )
+    document = Document(page_content=text,metadata=metadata,)
     return text_splitter.split_documents([document])
 
 # --------------------------------------------------
@@ -205,7 +148,6 @@ def split_text(text: str, metadata: dict) -> List[Document]:
 # --------------------------------------------------
 
 def parse_pdf(file_path: Path, relative_path: str) -> List[Document]:
-
     reader = PdfReader(str(file_path))
     chunks = []
     for page_number, page in enumerate(reader.pages, start=1):
@@ -220,7 +162,6 @@ def parse_pdf(file_path: Path, relative_path: str) -> List[Document]:
     return chunks
 
 def parse_docx(file_path: Path, relative_path: str) -> List[Document]:
-
     doc = DocxDocument(str(file_path))
     content = []
     for paragraph in doc.paragraphs:
@@ -412,16 +353,10 @@ def main():
             if cache.get(relative_path) == file_hash:
                 logging.info("Skipping unchanged file: %s", relative_path)
                 continue
-            ingest_document(
-                file_path,
-                relative_path,
-                file_hash,
-            )
-            # Update cache only after every batch succeeds.
+            ingest_document(file_path,relative_path,file_hash,)
             updated_cache[relative_path] = file_hash
+
         except Exception as error:
-            # Ensure a failed/partially uploaded document is retried
-            # on the next run instead of being treated as complete.
             updated_cache.pop(relative_path, None)
             failed_files.append({
                 "file": relative_path,
