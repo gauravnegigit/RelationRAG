@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-12-03T21:34:49.942084+00:00",
+  "golden_dataset": "C:\\Users\\Gaurav Negi\\Documents\\Coding\\Python\\RelationRAG\\data\\golden_dataset.json",
+  "question_count": 1,
+  "graph_construction_effort": {
+    "documents_processed": 3,
+    "chunks_processed": 198,
+    "entities_extracted": 547,
+    "entities_merged_or_aliased": 248,
+    "entities_flagged_for_review": 27,
+    "relationships_extracted": 293,
+    "failed_chunks": 47,
+    "total_build_time_sec": 1605.24,
+    "extraction_time_sec": 1423.666,
+    "neo4j_write_time_sec": 170.333,
+    "llm_stats": {
+      "total_calls": 0,
+      "retries": 0,
+      "fallbacks": 0,
+      "provider_usage": {}
+    }
+  },
+  "aggregate_summary": {
+    "Vector RAG": {
+      "latency_ms": 12.0,
+      "citation_ratio": 1.0,
+      "keyword_coverage": null,
+      "path_grounding_rate": null,
+      "relevancy": null,
+      "faithfulness": null,
+      "ctx_relevancy": null,
+      "correctness": null
+    },
+    "GraphRAG": {
+      "latency_ms": 18.0,
+      "citation_ratio": 1.0,
+      "keyword_coverage": null,
+      "path_grounding_rate": null,
+      "relevancy": null,
+      "faithfulness": null,
+      "ctx_relevancy": null,
+      "correctness": null
+    },
+    "RelationRAG": {
+      "latency_ms": 22.0,
+      "citation_ratio": 1.0,
+      "keyword_coverage": null,
+      "path_grounding_rate": null,
+      "relevancy": null,
+      "faithfulness": null,
+      "ctx_relevancy": null,
+      "correctness": null
+    }
+  },
+  "aggregate_by_category": {
+    "multi_hop": {
+      "Vector RAG": {
+        "latency_ms": 12.0,
+        "citation_ratio": 1.0,
+        "keyword_coverage": null,
+        "path_grounding_rate": null,
+        "relevancy": null,
+        "faithfulness": null,
+        "ctx_relevancy": null,
+        "correctness": null
+      },
+      "GraphRAG": {
+        "latency_ms": 18.0,
+        "citation_ratio": 1.0,
+        "keyword_coverage": null,
+        "path_grounding_rate": null,
+        "relevancy": null,
+        "faithfulness": null,
+        "ctx_relevancy": null,
+        "correctness": null
+      },
+      "RelationRAG": {
+        "latency_ms": 22.0,
+        "citation_ratio": 1.0,
+        "keyword_coverage": null,
+        "path_grounding_rate": null,
+        "relevancy": null,
+        "faithfulness": null,
+        "ctx_relevancy": null,
+        "correctness": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "T1",
+      "category": "multi_hop",
+      "question": "Test question?",
+      "expected_output": null,
+      "systems": {
+        "Vector RAG": {
+          "answer": "Vector answer [S1].",
+          "metrics": {
+            "total_latency_ms": 12.0,
+            "retrieval_latency_ms": 5.0,
+            "llm_latency_ms": 7.0
+          },
+          "evaluation": {
+            "evidence_coverage": {
+              "citation_count": 1,
+              "sentence_citation_ratio": 1.0,
+              "source_utilization_ratio": 1.0,
+              "keyword_coverage": null
+            },
+            "deepeval": {}
+          },
+          "grounded_paths_count": 0
+        },
+        "GraphRAG": {
+          "answer": "Graph answer [G1].",
+          "metrics": {
+            "total_latency_ms": 18.0,
+            "retrieval_latency_ms": 8.0,
+            "llm_latency_ms": 10.0
+          },
+          "evaluation": {
+            "evidence_coverage": {
+              "citation_count": 1,
+              "sentence_citation_ratio": 1.0,
+              "source_utilization_ratio": 1.0,
+              "keyword_coverage": null
+            },
+            "deepeval": {}
+          },
+          "grounded_paths_count": 0
+        },
+        "RelationRAG": {
+          "answer": "Combined answer [V1] [G1].",
+          "metrics": {
+            "total_latency_ms": 22.0,
+            "retrieval_latency_ms": 10.0,
+            "llm_latency_ms": 12.0
+          },
+          "evaluation": {
+            "evidence_coverage": {
+              "citation_count": 2,
+              "sentence_citation_ratio": 1.0,
+              "source_utilization_ratio": 1.0,
+              "keyword_coverage": null
+            },
+            "deepeval": {}
+          },
+          "grounded_paths_count": 1
+        }
+      }
+    }
+  ]
+}

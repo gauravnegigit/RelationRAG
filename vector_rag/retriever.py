@@ -1,4 +1,7 @@
+from functools import lru_cache
 from pathlib import Path
+import time
+import logging
 from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -11,43 +14,85 @@ from config import (
     GOOGLE_API_KEY,
     INDEX_NAME,
     EMBEDDING_DIMENSION,
-    EMBEDDING_MODEL
+    EMBEDDING_MODEL,
 )
 
-pc = Pinecone(api_key=PINECONE_API_KEY)
-index = pc.Index(INDEX_NAME)
+logger = logging.getLogger(__name__)
 
-embeddings = GoogleGenerativeAIEmbeddings(
-    model=EMBEDDING_MODEL,
-    google_api_key=GOOGLE_API_KEY,
-    output_dimensionality=EMBEDDING_DIMENSION
-)
+_index = None
+_embeddings = None
 
 
-def retrieve_documents(query, top_k=5):
-    query_embedding = embeddings.embed_query(query)
+def _get_index():
+    global _index
+    if _index is None:
+        if not PINECONE_API_KEY:
+            raise ValueError("PINECONE_API_KEY is not configured.")
+        pc = Pinecone(api_key=PINECONE_API_KEY)
+        _index = pc.Index(INDEX_NAME)
+    return _index
+
+
+def _get_embeddings():
+    global _embeddings
+    if _embeddings is None:
+        if not GOOGLE_API_KEY:
+            raise ValueError("GOOGLE_API_KEY is not configured.")
+        _embeddings = GoogleGenerativeAIEmbeddings(
+            model=EMBEDDING_MODEL,
+            google_api_key=GOOGLE_API_KEY,
+            output_dimensionality=EMBEDDING_DIMENSION,
+        )
+    return _embeddings
+
+
+@lru_cache(maxsize=256)
+def _embed_query_cached(query: str):
+    embeddings = _get_embeddings()
+    last_error = None
+    for attempt in range(3):
+        try:
+            return tuple(embeddings.embed_query(query))
+        except Exception as exc:
+            last_error = exc
+            msg = str(exc).lower()
+            if any(k in msg for k in ("429", "rate", "resource_exhausted", "503", "timeout")):
+                time.sleep(1.5 * (2**attempt))
+                continue
+            raise
+    raise last_error
+
+
+def retrieve_documents(query: str, top_k: int = 5):
+    if not query or not query.strip():
+        return []
+
+    query_embedding = list(_embed_query_cached(query.strip()))
+    index = _get_index()
 
     results = index.query(
         vector=query_embedding,
         top_k=top_k,
-        include_metadata=True
+        include_metadata=True,
     )
 
     documents = []
-
-    for match in results.matches:
+    for match in getattr(results, "matches", []) or []:
         metadata = match.metadata or {}
         content = metadata.get("text", "")
-
         if not content:
             continue
 
-        documents.append({
-            "content": content,
-            "source_file": metadata.get("source_file", "Unknown"),
-            "page_number": metadata.get("page_number"),
-            "chunk_id": match.id,
-            "score": match.score
-        })
+        documents.append(
+            {
+                "content": content,
+                "source_file": metadata.get("source_file", "Unknown"),
+                "page_number": metadata.get("page_number"),
+                "chunk_id": match.id,
+                "score": float(getattr(match, "score", 0.0) or 0.0),
+                "file_format": metadata.get("file_format"),
+                "document_type": metadata.get("document_type"),
+            }
+        )
 
     return documents

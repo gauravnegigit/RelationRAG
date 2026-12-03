@@ -1,0 +1,30 @@
+[
+  {
+    "id": "Q1",
+    "category": "direct_lookup",
+    "question": "What are the major challenges affecting electric vehicle adoption in India?",
+    "expected_output": "Major challenges include high upfront vehicle costs, limited public charging infrastructure, range anxiety, battery supply chain dependence, and grid/DISCOM readiness.",
+    "expected_keywords": ["charging", "cost", "battery", "infrastructure", "range"]
+  },
+  {
+    "id": "Q2",
+    "category": "entity_linking",
+    "question": "Which charging operators are associated with charging infrastructure in UP, and which stakeholders are involved?",
+    "expected_output": "Charging infrastructure in Uttar Pradesh involves oil marketing companies (OMCs) such as IOCL, BPCL, and HPCL, public sector entities like EESL/NTPC, private CPOs, and state agencies/DISCOMs.",
+    "expected_keywords": ["Uttar Pradesh", "charging", "OMC", "stakeholder"]
+  },
+  {
+    "id": "Q3",
+    "category": "multi_hop",
+    "question": "How are government EV policies, vehicle registration trends, and charging infrastructure connected in Uttar Pradesh?",
+    "expected_output": "Central schemes like FAME-II and PM E-DRIVE alongside state EV policies incentivize EV adoption and fund charging stations, which co-occur with rising VAHAN EV registrations in Uttar Pradesh.",
+    "expected_keywords": ["FAME", "PM E-DRIVE", "Uttar Pradesh", "registration", "charging"]
+  },
+  {
+    "id": "Q4",
+    "category": "entity_linking",
+    "question": "What role does MHI play in FAME-II and PM E-DRIVE charging infrastructure?",
+    "expected_output": "The Ministry of Heavy Industries (MHI) administers FAME-II and PM E-DRIVE, reporting 9,097 FAME-II charging station installations and a Rs 2,000 crore PM E-DRIVE allocation for charging infrastructure.",
+    "expected_keywords": ["Ministry of Heavy Industries", "FAME-II", "PM E-DRIVE", "2,000"]
+  }
+]

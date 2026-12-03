@@ -1,0 +1,18 @@
+{
+  "documents_processed": 3,
+  "chunks_processed": 198,
+  "entities_extracted": 547,
+  "entities_merged_or_aliased": 248,
+  "entities_flagged_for_review": 27,
+  "relationships_extracted": 293,
+  "failed_chunks": 47,
+  "total_build_time_sec": 1605.24,
+  "extraction_time_sec": 1423.666,
+  "neo4j_write_time_sec": 170.333,
+  "llm_stats": {
+    "total_calls": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "provider_usage": {}
+  }
+}
