@@ -21,6 +21,7 @@ from graph_rag.graph_builder import load_graph_construction_metrics
 from graph_rag.rag import graph_rag
 from relation_rag.rag import relation_rag
 from vector_rag.rag import vector_rag
+from vector_rag.retriever import verify_embeddings
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 REPORT_PATH = PROJECT_ROOT / "data" / "cache" / "comparison_report.json"
@@ -59,6 +60,9 @@ def run_comparison(
     use_deepeval: bool = True,
     reporting_period: Optional[str] = None,
 ) -> Dict[str, Any]:
+    # Fail fast if Gemini embeddings are not working
+    verify_embeddings()
+
     items = questions if questions is not None else load_golden_dataset(golden_file)
     judge = ResilientDeepEvalLLM() if use_deepeval else None
 

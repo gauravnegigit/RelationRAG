@@ -118,6 +118,32 @@ def _render_eval_section() -> None:
     """Rendered only when the user clicks to open the Eval section."""
     st.subheader("📊 Evaluation & Comparison Results (Golden Dataset + DeepEval)")
 
+    # Single-question quick comparison
+    with st.expander("🔍 Ask & Compare a Single Question on Your Corpus", expanded=False):
+        q_col1, q_col2 = st.columns([3, 1])
+        with q_col1:
+            custom_question = st.text_input(
+                "Ask a question based on your corpus",
+                placeholder="e.g. Which charging operators are active in Uttar Pradesh?",
+                key="eval_custom_q",
+            )
+            custom_expected = st.text_input(
+                "Expected answer (optional — enables DeepEval Answer Correctness)",
+                placeholder="Optional ground-truth answer...",
+                key="eval_custom_expected",
+            )
+        with q_col2:
+            custom_category = st.selectbox(
+                "Question Type",
+                ["direct_lookup", "entity_linking", "multi_hop"],
+                key="eval_custom_cat",
+            )
+            compare_one_clicked = st.button(
+                "▶ Compare Question",
+                use_container_width=True,
+                key="eval_compare_one",
+            )
+
     col_up, col_opt = st.columns([2, 1])
     with col_up:
         golden_upload = st.file_uploader(
@@ -141,17 +167,44 @@ def _render_eval_section() -> None:
 
     with col_opt:
         use_de = st.checkbox("Run DeepEval LLM Metrics", value=True, key="eval_use_de")
-        run_clicked = st.button("▶ Run Evaluation", type="primary", use_container_width=True)
+        run_clicked = st.button("▶ Run Golden Dataset Eval", type="primary", use_container_width=True)
 
-    if run_clicked and golden_items:
-        with st.spinner("Evaluating Vector RAG, GraphRAG, and RelationRAG against golden dataset..."):
-            report = run_comparison(
-                questions=golden_items,
-                golden_file=DEFAULT_GOLDEN_DATASET_PATH,
-                use_deepeval=use_de,
-                reporting_period=reporting_period_filter,
-            )
-        st.session_state.latest_eval_report = report
+    if compare_one_clicked:
+        if not custom_question.strip():
+            st.warning("Please enter a question to compare.")
+        else:
+            try:
+                with st.spinner("Comparing Vector RAG, GraphRAG, and RelationRAG on your question..."):
+                    single_item = [
+                        {
+                            "id": "CUSTOM",
+                            "category": custom_category,
+                            "question": custom_question.strip(),
+                            "expected_output": custom_expected.strip() or None,
+                        }
+                    ]
+                    report = run_comparison(
+                        questions=single_item,
+                        use_deepeval=use_de,
+                        reporting_period=reporting_period_filter,
+                    )
+                st.session_state.latest_eval_report = report
+            except Exception as exc:
+                st.error(f"Evaluation failed: {exc}")
+                return
+    elif run_clicked and golden_items:
+        try:
+            with st.spinner("Evaluating Vector RAG, GraphRAG, and RelationRAG against golden dataset..."):
+                report = run_comparison(
+                    questions=golden_items,
+                    golden_file=DEFAULT_GOLDEN_DATASET_PATH,
+                    use_deepeval=use_de,
+                    reporting_period=reporting_period_filter,
+                )
+            st.session_state.latest_eval_report = report
+        except Exception as exc:
+            st.error(f"Evaluation failed: {exc}")
+            return
     else:
         report = st.session_state.get("latest_eval_report") or load_comparison_report()
 

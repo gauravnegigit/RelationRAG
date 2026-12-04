@@ -297,6 +297,7 @@ def test_compare_runner_aggregates_without_network():
     }
 
     with (
+        patch("compare.verify_embeddings", return_value=1536),
         patch("compare.vector_rag", side_effect=fake_vec),
         patch("compare.graph_rag", side_effect=fake_graph),
         patch("compare.relation_rag", side_effect=fake_rel),
@@ -313,6 +314,15 @@ def test_compare_runner_aggregates_without_network():
     assert report["aggregate_summary"]["GraphRAG"]["latency_ms"] == 18.0
     assert report["aggregate_summary"]["RelationRAG"]["latency_ms"] == 22.0
     assert report["results"][0]["systems"]["RelationRAG"]["grounded_paths_count"] == 1
+
+
+def test_compare_raises_when_embeddings_fail():
+    with patch("compare.verify_embeddings", side_effect=RuntimeError("Gemini embeddings are not working: 401")):
+        with pytest.raises(RuntimeError, match="Gemini embeddings are not working"):
+            run_comparison(
+                questions=[{"id": "T1", "category": "direct_lookup", "question": "Test?"}],
+                use_deepeval=False,
+            )
 
 
 def test_load_golden_dataset_normalizes_chatgpt_keys(tmp_path):

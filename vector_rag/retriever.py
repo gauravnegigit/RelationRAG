@@ -63,6 +63,17 @@ def _embed_query_cached(query: str):
     raise last_error
 
 
+def verify_embeddings() -> int:
+    """Verify Gemini embeddings are working; raises RuntimeError on failure."""
+    try:
+        vec = _embed_query_cached("embedding health check")
+        if not vec:
+            raise RuntimeError("Gemini embeddings returned an empty vector.")
+        return len(vec)
+    except Exception as exc:
+        raise RuntimeError(f"Gemini embeddings are not working: {exc}") from exc
+
+
 def retrieve_documents(query: str, top_k: int = 5):
     if not query or not query.strip():
         return []

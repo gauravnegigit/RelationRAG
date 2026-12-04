@@ -197,7 +197,7 @@ def get_generation_llm() -> ResilientLLM:
     if _generation_llm is None:
         _generation_llm = ResilientLLM([
             ProviderSpec("groq", GROQ_MODEL),
-            ProviderSpec("groq", "llama-3.3-70b-versatile"),
+            ProviderSpec("groq", "openai/gpt-oss-20b"),
             ProviderSpec("gemini", GEMINI_MODEL),
             ProviderSpec("gemini", "gemini-2.0-flash"),
         ])
@@ -210,8 +210,8 @@ def get_extraction_llm() -> ResilientLLM:
         _extraction_llm = ResilientLLM([
             ProviderSpec("gemini", GEMINI_MODEL),
             ProviderSpec("gemini", "gemini-2.0-flash"),
-            ProviderSpec("groq", "llama-3.3-70b-versatile"),
-            ProviderSpec("groq", GROQ_MODEL),
+            ProviderSpec("groq", "openai/gpt-oss-120b"),
+            ProviderSpec("groq", "openai/gpt-oss-20b"),
         ])
     return _extraction_llm
 
